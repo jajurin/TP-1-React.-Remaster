@@ -1,23 +1,74 @@
 import { useState } from "react";
-import Listado from "./Componentes/Listado";
-import Formulario from "./Componentes/Formulario";
 
 function App() {
-  const [citas, setCitas] = useState([]); //agregar algo que guarde los datos dinamicos???, citas es array y los gauarda y tipo setcitas es la funcion que los modoifica, y el use state empieza vacio tipo sigma
+  const [citas] = useState([
+    {
+      mascota: "adri",
+      dueño: "Alan laizerovich",
+      fecha: "2026-03-29",
+      hora: "18:00",
+      sintomas: "No toma agua"
+    }
+  ]);
 
-function agregarCita(cita) {
-  setCitas([...citas, cita]); //agrega todos los elemtnos y crea el objeto
+  return (
+  <div>
+    <Titulo />
+    <Formulario />
+    <Listado citas={citas} />
+  </div>
+);
 }
 
-//aqu tipo hacemos la funcion
+
+
+
+function Titulo() {
+  return <h1>Administrador de citas</h1>;
+}
+
+function Formulario() {
   return (
-    <div>
-      <Formulario agregarCita={agregarCita} />
-      <Listado citas={citas} />
+    <div className="formulario">
+      <h2>Crear Cita</h2>
+
+      <form>
+        <input placeholder="Mascota..."/>
+        <input placeholder="Nombre del dueño..."/>
+        <input type="date"/>
+        <input type="time"/>
+        <textarea placeholder="Síntomas"></textarea>
+
+        <button type="submit">Agregar</button>
+      </form>
+    </div>
+  );
+}
+
+
+function Listado({ citas }) {
+  return (
+    <div className="listado">
+      <h2>citas</h2>
+
+      {citas.map((cita, i) => (
+        <Cita numero={i} cita={cita} />
+      ))}
+    </div>
+  );
+}
+
+function Cita({ cita }) {
+  return (
+    <div className="cita">
+      <p>Mascota:{cita.mascota}</p>
+      <p>Dueño:{cita.dueño}</p>
+      <p>Fecha: {cita.fecha}</p>
+      <p>Síntomas: {cita.sintomas}</p>
+
+      <button className="eliminar">Eliminar</button>
     </div>
   );
 }
 
 export default App;
-
-//okey a lo mejor era hacer todas las funciones dentro app, pero asi queda mas organizado. osea no dentro de app pero del archivo app.jsx
